@@ -1,0 +1,22 @@
+[Unit]
+Description=Minecraft sleep/wake listener
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=mclistener
+EnvironmentFile=/etc/mc-listener.env
+WorkingDirectory=/opt/mc-listener
+ExecStart=/usr/bin/python3 /opt/mc-listener/listener.py
+# Port 25565 is unprivileged, so no root needed. Credentials come from the
+# instance profile via IMDSv2.
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mc-listener
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
