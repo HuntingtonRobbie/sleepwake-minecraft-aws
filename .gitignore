@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+infra/build/
+infra/deployed.json
+.DS_Store
