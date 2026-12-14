@@ -1,0 +1,8 @@
+[Unit]
+Description=Publish the Minecraft ban list and whitelist to S3 for the sleep/wake listener
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Root: the minecraft user is blocked from instance metadata (no AWS credentials there).
+ExecStart=/usr/bin/python3 /opt/minecraft/publish_access.py
