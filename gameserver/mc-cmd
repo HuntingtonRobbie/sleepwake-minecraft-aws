@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Send one console command to the local Minecraft server over RCON.
+
+Examples (on the game server, via SSM Session Manager):
+  sudo /opt/minecraft/mc-cmd list
+  sudo /opt/minecraft/mc-cmd whitelist add SomePlayer
+  sudo /opt/minecraft/mc-cmd save-all
+"""
+
+import socket
+import struct
+import sys
+
+PROPS = "/opt/minecraft/server.properties"
+
+
+def props():
+    out = {}
+    with open(PROPS) as fh:
+        for line in fh:
+            if "=" in line and not line.startswith("#"):
+                k, v = line.rstrip("\n").split("=", 1)
+                out[k] = v
+    return out
+
+
+def packet(req_id, ptype, body):
+    data = struct.pack("<ii", req_id, ptype) + body.encode() + b"\x00\x00"
+    return struct.pack("<i", len(data)) + data
+
+
+def recv(sock):
+    raw = b""
+    while len(raw) < 4:
+        raw += sock.recv(4 - len(raw))
+    (length,) = struct.unpack("<i", raw)
+    data = b""
+    while len(data) < length:
+        data += sock.recv(length - len(data))
+    req_id, ptype = struct.unpack("<ii", data[:8])
+    return req_id, data[8:-2].decode(errors="replace")
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    p = props()
+    with socket.create_connection(("127.0.0.1", int(p.get("rcon.port", 25575))), timeout=10) as s:
+        s.sendall(packet(1, 3, p["rcon.password"]))
+        req_id, _ = recv(s)
+        if req_id == -1:
+            raise SystemExit("RCON auth failed")
+        s.sendall(packet(2, 2, " ".join(sys.argv[1:])))
+        _, body = recv(s)
+        print(body)
+
+
+if __name__ == "__main__":
+    main()
