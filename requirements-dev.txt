@@ -1,0 +1,5 @@
+# Local tooling + tests:  python -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt
+boto3
+botocore[crt]   # needed for `aws login` (login_session) profiles
+pytest
+moto[ec2,iam,s3,sts]
