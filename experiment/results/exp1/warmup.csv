@@ -1,0 +1,2 @@
+label,run,gap_s,stop_mode,stop_s,wake_id,trigger,player,prev_state,instance_type,stopped_for_s,t0,t1,t2,t3,t4,d_t1_t0,d_t2_t1,d_t3_t2,d_t4_t3,d_t4_t2,total_t4_t0,result
+warmup,1,60,stop,,20261205T173302,trial,trial1,stopped,c7i-flex.large,334473,2026-12-05T17:33:02.999+00:00,2026-12-05T17:33:03.878+00:00,2026-12-05T17:33:08.068+00:00,2026-12-05T17:36:36.356+00:00,2026-12-05T17:33:16.136+00:00,0.879,4.190,208.288,-200.220,8.068,13.138,ok
